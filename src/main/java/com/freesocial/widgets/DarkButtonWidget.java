@@ -15,7 +15,7 @@ public class DarkButtonWidget extends ButtonWidget {
     public void setActiveTab(boolean activeTab) { this.activeTab = activeTab; }
 
     @Override
-    protected void renderWidget(DrawContext context, int mouseX, int mouseY, float delta) {
+    protected void drawIcon(DrawContext context, int mouseX, int mouseY, float delta) {
         int bgColor;
         int borderColor;
         int textColor = this.active ? 0xFFF4F6FB : 0xFF6B7280;

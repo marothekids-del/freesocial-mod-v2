@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,13 +39,13 @@ public final class FreeSocialClient implements ClientModInitializer {
     private ProfileService profileService;
     private FriendsService friendsService;
     private MessagingService messagingService;
-
     private int presenceTickCounter = 0;
 
     @Override
     public void onInitializeClient() {
         instance = this;
         LOGGER.info("Initializing FreeSocial client platform...");
+
         this.networkExecutor = Executors.newFixedThreadPool(4, r -> {
             Thread t = new Thread(r, "FreeSocial-Net");
             t.setDaemon(true);
@@ -60,8 +61,9 @@ public final class FreeSocialClient implements ClientModInitializer {
         this.friendsService = new FriendsService(httpClient, authService, networkExecutor);
         this.messagingService = new MessagingService(httpClient, authService, networkExecutor);
 
+        KeyBinding.Category category = KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
         openHubKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.freesocial.open_menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_J, "key.categories.freesocial"));
+                "key.freesocial.open_menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_J, category));
 
         authService.restoreSessionAsync().thenAccept(restored -> {
             if (restored) profileService.syncMinecraftIdentityAsync();
