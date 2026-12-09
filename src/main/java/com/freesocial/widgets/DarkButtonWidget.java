@@ -8,7 +8,7 @@ import net.minecraft.text.Text;
 public class DarkButtonWidget extends ButtonWidget {
     private boolean activeTab = false;
 
-    public DarkButtonWidget(int x, int y, int width, int height, Text message, PressAction onPress) {
+    public DarkButtonWidget(int x, int y, int width, int height, net.minecraft.text.Text message, PressAction onPress) {
         super(x, y, width, height, message, onPress, DEFAULT_NARRATION_SUPPLIER);
     }
 
@@ -18,6 +18,7 @@ public class DarkButtonWidget extends ButtonWidget {
     protected void drawIcon(DrawContext context, int mouseX, int mouseY, float delta) {
         int bgColor;
         int borderColor;
+        net.minecraft.text.Text labelText = getMessage();
         int textColor = this.active ? 0xFFF4F6FB : 0xFF6B7280;
 
         if (!this.active) { bgColor = 0xFF12151C; borderColor = 0xFF1F2430; }
@@ -32,9 +33,9 @@ public class DarkButtonWidget extends ButtonWidget {
         context.fill(getX() + width - 1, getY(), getX() + width, getY() + height, borderColor);
 
         MinecraftClient client = MinecraftClient.getInstance();
-        int textWidth = client.textRenderer.getWidth(getMessage());
+        int textWidth = client.textRenderer.getWidth(labelText);
         int textX = getX() + (width - textWidth) / 2;
         int textY = getY() + (height - 8) / 2;
-        context.drawTextWithShadow(client.textRenderer, getMessage(), textX, textY, textColor);
+        context.drawTextWithShadow(client.textRenderer, labelText, textX, textY, textColor);
     }
 }
