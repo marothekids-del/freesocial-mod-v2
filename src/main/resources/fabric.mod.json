@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "freesocial",
+  "version": "${version}",
+  "name": "FreeSocial",
+  "description": "Complete social networking platform integrated directly into Minecraft Java Edition.",
+  "authors": ["FreeSocial"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.freesocial.FreeSocialClient"] },
+  "mixins": ["freesocial.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
